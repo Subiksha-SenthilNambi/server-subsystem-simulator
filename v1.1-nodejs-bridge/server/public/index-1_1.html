@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Satellite Command & Telemetry</title>
+  <link rel="stylesheet" href="style-1_1.css" />
+
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <img src="logo1.png" class="header-logo" alt="Logo 1" />
+      <span class="header-title">SAT-CTRL <span class="version"></span></span>
+    </div>
+    <div class="header-center">SATELLITE COMMAND & TELEMETRY INTERFACE</div>
+    <div class="header-right">
+      <div id="connStatus" class="conn-badge disconnected"> DISCONNECTED</div>
+      <button id="connectBtn">CONNECT UART</button>
+      <button id="disconnectBtn" disabled>DISCONNECT</button>
+      <img src="logo2.png" class="header-logo" alt="Logo 2" />
+    </div>
+  </header>
+
+  <div class="ribbon">
+    <span class="ribbon-item">SPACECRAFT NAME: <span class="ribbon-value">SAMOOHA</span></span>
+    <span class="ribbon-divider">|</span>
+    <span class="ribbon-item">SPACECRAFT ID: <span class="ribbon-value">007</span></span>
+    <span class="ribbon-divider">|</span>
+    <span class="ribbon-item">SUBSYSTEM: <span class="ribbon-value">SSR</span></span>
+  </div>
+
+  <div class="main-layout">
+
+    <nav class="sidebar">
+    <div class="sidebar-section-label">DEPENDENCIES</div>
+    <button class="tab-btn" data-tab="dependencies">Dependencies</button>
+      <div class="sidebar-section-label">TELECOMMANDS</div>
+      <button class="tab-btn active" data-tab="commanding-mode">Manual Mode</button>
+      <button class="tab-btn" data-tab="power-cmd">Power Control</button>
+      <button class="tab-btn" data-tab="attitude-cmd">Attitude Control</button>
+      <button class="tab-btn" data-tab="orbit-cmd">Orbit Control</button>
+      <button class="tab-btn" data-tab="payload-cmd">Payload</button>
+      <button class="tab-btn" data-tab="comm-cmd">Communication</button>
+      <button class="tab-btn" data-tab="software-cmd">Software</button>
+      <button class="tab-btn" data-tab="safemode-cmd">Safe Mode</button>
+
+      <div class="sidebar-section-label">TELEMETRY</div>
+      <button class="tab-btn" data-tab="power-telem">Power Telemetry</button>
+      <button class="tab-btn" data-tab="attitude-telem">Attitude Telemetry</button>
+      <button class="tab-btn" data-tab="orbit-telem">Orbit Telemetry</button>
+      <button class="tab-btn" data-tab="payload-telem">Payload Telemetry</button>
+      <button class="tab-btn" data-tab="comm-telem">Comm Telemetry</button>
+      <button class="tab-btn" data-tab="software-telem">Software Telemetry</button>
+      <button class="tab-btn" data-tab="safemode-telem">Safe Mode Telemetry</button>
+
+      <div class="sidebar-section-label">LOGS</div>
+      <button class="tab-btn" data-tab="system-logs">System Logs</button>
+    </nav>
+
+    <main class="content-area">
+    <!-- DEPENDENCIES -->
+<div class="tab-panel" id="tab-dependencies">
+  <h2 class="panel-title">Dependencies</h2>
+
+  <!-- STEP 1 -->
+  <div class="dep-card">
+    <div class="dep-tag">STEP 01</div>
+    <div class="dep-title">INSTALL NODE.JS ON CLIENT PC</div>
+    <div class="dep-desc">
+      Download the Node.js installer for your operating system and install it on the client PC.
+      This only needs to be done once per machine.
+    </div>
+    <div class="dep-download-row">
+      <a class="dep-download-btn" href="/downloads/node-linux.tar.xz" download>↓ NODE.JS — LINUX</a>
+      <a class="dep-download-btn dep-btn-secondary" href="/downloads/node-windows.msi" download>↓ NODE.JS — WINDOWS</a>
+    </div>
+    <div class="dep-note">
+      Linux: extract and add <code>bin/</code> to PATH &nbsp;|&nbsp;
+      Windows: run the .msi installer, restart terminal after
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="dep-card">
+    <div class="dep-tag">STEP 02</div>
+    <div class="dep-title">DOWNLOAD UART BRIDGE PACKAGE</div>
+    <div class="dep-desc">
+      Contains <code>bridge.js</code> and all required packages pre-bundled.
+      No internet or <code>npm install</code> needed on the client PC.
+    </div>
+    <div class="dep-steps">
+      <div class="dep-step"><span class="dep-num">01</span> Download and unzip <code>bridge.zip</code></div>
+      <div class="dep-step"><span class="dep-num">02</span> Open <code>bridge.js</code>, set <code>SERVER_URL</code> to: <code id="serverIpHint"></code></div>
+      <div class="dep-step"><span class="dep-num">03</span> Set <code>SERIAL_PATH</code> — Linux: <code>/dev/ttyACM0</code> &nbsp;|&nbsp; Windows: <code>COM3</code></div>
+      <div class="dep-step"><span class="dep-num">04</span> Plug board into client PC via USB</div>
+      <div class="dep-step"><span class="dep-num">05</span> Run: <code>node bridge.js</code></div>
+    </div>
+    <a class="dep-download-btn" href="/downloads/bridge.zip" download>↓ DOWNLOAD bridge.zip</a>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="dep-card">
+    <div class="dep-tag">STEP 03</div>
+    <div class="dep-title">VERIFY CONNECTION</div>
+    <div class="dep-desc">
+      Once bridge.js is running, telemetry will appear automatically in the telemetry tabs.
+    </div>
+    <div class="dep-checks">
+      <div class="dep-check"><span class="dep-check-icon">▶</span> Terminal shows <code>Serial port OPEN</code></div>
+      <div class="dep-check"><span class="dep-check-icon">▶</span> Terminal shows <code>[FWD OK]</code> lines as board sends data</div>
+      <div class="dep-check"><span class="dep-check-icon">▶</span> Communication Telemetry tab updates with incoming data</div>
+    </div>
+  </div>
+
+</div>
+
+      <!-- MANUAL MODE -->
+      <div class="tab-panel active" id="tab-commanding-mode">
+        <h2 class="panel-title">Manual Mode</h2>
+        <div class="manual-split-layout">
+
+          <div class="manual-left">
+            <div class="cmd-mode-label">SELECT COMMANDING MODE</div>
+            <select id="commandingModeSelect" class="cmd-mode-select">
+              <option value="">-- SELECT MODE --</option>
+              <option value="direct">DIRECT MODE</option>
+              <option value="file">FILE MODE</option>
+            </select>
+
+            <div id="directModeUI" class="cmd-mode-section hidden">
+              <div class="cmd-mode-label" style="margin-top:22px;">ENTER 4 BYTE HEX COMMAND</div>
+              <div class="hex-input-row">
+                <input type="text" id="hexInput" class="hex-input" maxlength="8" placeholder="AABBCCDD" autocomplete="off" spellcheck="false" />
+                <button id="transmitDirectBtn" class="transmit-btn" disabled>TRANSMIT</button>
+              </div>
+              <div id="hexError" class="hex-error hidden">ENTER VALID COMMAND</div>
+            </div>
+
+            <div id="fileModeUI" class="cmd-mode-section hidden">
+              <div class="cmd-mode-label" style="margin-top:22px;">LOAD COMMAND FILE</div>
+              <div class="file-input-row">
+                <div id="fileNameDisplay" class="file-name-display">No file selected</div>
+                <label for="cmdFileInput" class="browse-btn">BROWSE</label>
+                <input type="file" id="cmdFileInput" accept=".txt,.csv,.hex" style="display:none;" />
+              </div>
+              <div id="fileCommandsBox" class="file-commands-box hidden"></div>
+              <div id="fileValidationError" class="hex-error hidden"></div>
+
+              <div class="cmd-mode-label" style="margin-top:22px;">TIME INTERVAL (ms)</div>
+              <input type="number" id="timeIntervalInput" class="time-interval-input" value="1000" min="1" />
+
+              <div style="margin-top:18px;">
+                <button id="transmitFileBtn" class="transmit-btn" disabled>TRANSMIT</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="manual-right">
+            <div class="cmd-mode-label">MANUAL MODE TELEMETRY</div>
+            <div class="db-toolbar">
+  		<button class="db-btn" onclick="loadLatestDBForTab('commanding-telem')">LOAD LATEST DB</button>
+  		<button class="db-btn" onclick="openServerFilePicker('TM','commanding-telem','commanding-telem')">BROWSE DB</button>
+  		<div class="db-loaded-name" id="loadedDb-commanding-telem">NO DATABASE LOADED</div>
+	   </div>
+            <div class="telem-box manual-telem-box" id="telem-commanding-telem">
+              <div class="telem-placeholder">No commands transmitted yet...</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- POWER CONTROL -->
+      <div class="tab-panel" id="tab-power-cmd">
+        <h2 class="panel-title">Power Control Commands</h2>
+        <div class="cmd-grid">
+          <button class="cmd-btn" data-cmd="ENABLE_BATTERY_CHARGING" data-telem="power-telem">Enable Battery Charging</button>
+          <button class="cmd-btn" data-cmd="DISABLE_BATTERY_CHARGING" data-telem="power-telem">Disable Battery Charging</button>
+          <button class="cmd-btn" data-cmd="ENABLE_LOW_POWER_MODE" data-telem="power-telem">Enable Low Power Mode</button>
+          <button class="cmd-btn" data-cmd="DISABLE_LOW_POWER_MODE" data-telem="power-telem">Disable Low Power Mode</button>
+        </div>
+      </div>
+
+      <!-- ATTITUDE CONTROL -->
+      <div class="tab-panel" id="tab-attitude-cmd">
+        <h2 class="panel-title">Attitude Control Commands</h2>
+        <div class="cmd-grid">
+          <button class="cmd-btn" data-cmd="PITCH_PLUS_5" data-telem="attitude-telem">Rotate +5° Pitch Axis</button>
+          <button class="cmd-btn" data-cmd="YAW_PLUS_5" data-telem="attitude-telem">Rotate +5° Yaw Axis</button>
+          <button class="cmd-btn" data-cmd="ROLL_PLUS_5" data-telem="attitude-telem">Rotate +5° Roll Axis</button>
+          <button class="cmd-btn" data-cmd="PITCH_MINUS_5" data-telem="attitude-telem">Rotate -5° Pitch Axis</button>
+          <button class="cmd-btn" data-cmd="YAW_MINUS_5" data-telem="attitude-telem">Rotate -5° Yaw Axis</button>
+          <button class="cmd-btn" data-cmd="ROLL_MINUS_5" data-telem="attitude-telem">Rotate -5° Roll Axis</button>
+        </div>
+      </div>
+
+      <!-- ORBIT CONTROL -->
+      <div class="tab-panel" id="tab-orbit-cmd">
+        <h2 class="panel-title">Orbit Control Commands</h2>
+        <div class="cmd-grid">
+          <button class="cmd-btn" data-cmd="CORRECT_EW_DRIFT" data-telem="orbit-telem">Correct East-West Drift</button>
+          <button class="cmd-btn" data-cmd="CORRECT_NS_DRIFT" data-telem="orbit-telem">Correct North-South Drift</button>
+          <button class="cmd-btn" data-cmd="INCREASE_ALT_20KM" data-telem="orbit-telem">Increase Orbital Altitude +20 km</button>
+          <button class="cmd-btn" data-cmd="DECREASE_ALT_20KM" data-telem="orbit-telem">Decrease Orbital Altitude -20 km</button>
+        </div>
+      </div>
+
+      <!-- PAYLOAD -->
+      <div class="tab-panel" id="tab-payload-cmd">
+        <h2 class="panel-title">Payload Commands</h2>
+        <div class="cmd-grid">
+          <button class="cmd-btn" data-cmd="START_IMAGE_CAPTURE" data-telem="payload-telem">Start Image Capture</button>
+          <button class="cmd-btn" data-cmd="STOP_IMAGE_CAPTURE" data-telem="payload-telem">Stop Image Capture</button>
+          <button class="cmd-btn" data-cmd="BEGIN_RADAR_SCAN" data-telem="payload-telem">Begin Radar Scan</button>
+          <button class="cmd-btn" data-cmd="END_RADAR_SCAN" data-telem="payload-telem">End Radar Scan</button>
+        </div>
+      </div>
+
+      <!-- COMMUNICATION -->
+      <div class="tab-panel" id="tab-comm-cmd">
+        <h2 class="panel-title">Communication Commands</h2>
+        <div class="cmd-grid">
+          <button class="cmd-btn" data-cmd="SWITCH_HIGH_GAIN_ANTENNA" data-telem="comm-telem">Switch to High-Gain Antenna</button>
+          <button class="cmd-btn" data-cmd="SWITCH_LOW_GAIN_ANTENNA" data-telem="comm-telem">Switch to Low-Gain Antenna</button>
+          <button class="cmd-btn" data-cmd="CHANGE_DATA_RATE_2MBPS" data-telem="comm-telem">Change Data Rate to 2 Mbps</button>
+        </div>
+      </div>
+
+      <!-- SOFTWARE -->
+      <div class="tab-panel" id="tab-software-cmd">
+        <h2 class="panel-title">Software Commands</h2>
+        <div class="cmd-grid">
+          <button class="cmd-btn" data-cmd="CLEAR_MEMORY_BUFFER" data-telem="software-telem">Clear Memory Buffer</button>
+          <button class="cmd-btn" data-cmd="UPDATE_FIRMWARE" data-telem="software-telem">Update Firmware</button>
+        </div>
+      </div>
+
+      <!-- SAFE MODE -->
+      <div class="tab-panel" id="tab-safemode-cmd">
+        <h2 class="panel-title">Safe Mode Commands</h2>
+        <div class="cmd-grid">
+          <button class="cmd-btn danger" data-cmd="ACTIVATE_BACKUP_COMPUTER" data-telem="safemode-telem">Activate Backup Computer</button>
+          <button class="cmd-btn danger" data-cmd="EMERGENCY_REBOOT" data-telem="safemode-telem">Emergency Reboot</button>
+        </div>
+      </div>
+
+      <!-- POWER TELEMETRY -->
+      <div class="tab-panel" id="tab-power-telem">
+        <h2 class="panel-title">Power Control Telemetry</h2>
+        <div class="db-toolbar">
+  		<button class="db-btn" onclick="loadLatestDBForTab('power-telem')">LOAD LATEST DB</button>
+  		<button class="db-btn" onclick="openServerFilePicker('TM','power-telem','power-telem')">BROWSE DB</button>
+  		<div class="db-loaded-name" id="loadedDb-power-telem">NO DATABASE LOADED</div>
+	</div>
+        <div class="telem-box" id="telem-power-telem"><div class="telem-placeholder">Awaiting telemetry data...</div></div>
+      </div>
+
+      <!-- ATTITUDE TELEMETRY -->
+      <div class="tab-panel" id="tab-attitude-telem">
+        <h2 class="panel-title">Attitude Control Telemetry</h2>
+        <div class="db-toolbar">
+  		<button class="db-btn" onclick="loadLatestDBForTab('attitude-telem')">LOAD LATEST DB</button>
+  		<button class="db-btn" onclick="openServerFilePicker('TM','attitude-telem','attitude-telem')">BROWSE DB</button>
+  		<div class="db-loaded-name" id="loadedDb-attitude-telem">NO DATABASE LOADED</div>
+	</div>
+        <div class="telem-box" id="telem-attitude-telem"><div class="telem-placeholder">Awaiting telemetry data...</div></div>
+      </div>
+
+      <!-- ORBIT TELEMETRY -->
+      <div class="tab-panel" id="tab-orbit-telem">
+        <h2 class="panel-title">Orbit Control Telemetry</h2>
+        <div class="db-toolbar">
+  		<button class="db-btn" onclick="loadLatestDBForTab('orbit-telem')">LOAD LATEST DB</button>
+  		<button class="db-btn" onclick="openServerFilePicker('TM','orbit-telem','orbit-telem')">BROWSE DB</button>
+  		<div class="db-loaded-name" id="loadedDb-orbit-telem">NO DATABASE LOADED</div>
+	</div>
+        <div class="telem-box" id="telem-orbit-telem"><div class="telem-placeholder">Awaiting telemetry data...</div></div>
+      </div>
+
+      <!-- PAYLOAD TELEMETRY -->
+      <div class="tab-panel" id="tab-payload-telem">
+        <h2 class="panel-title">Payload Telemetry</h2>
+        <div class="db-toolbar">
+  		<button class="db-btn" onclick="loadLatestDBForTab('payload-telem')">LOAD LATEST DB</button>
+ 	 	<button class="db-btn" onclick="openServerFilePicker('TM','payload-telem','payload-telem')">BROWSE DB</button>
+ 	 	<div class="db-loaded-name" id="loadedDb-payload-telem">NO DATABASE LOADED</div>
+	</div>
+        <div class="telem-box" id="telem-payload-telem"><div class="telem-placeholder">Awaiting telemetry data...</div></div>
+      </div>
+
+      <!-- COMM TELEMETRY -->
+      <div class="tab-panel" id="tab-comm-telem">
+        <h2 class="panel-title">Communication Telemetry</h2>
+        <div class="db-toolbar">
+  		<button class="db-btn" onclick="loadLatestDBForTab('comm-telem')">LOAD LATEST DB</button>
+  		<button class="db-btn" onclick="openServerFilePicker('TM','comm-telem','comm-telem')">BROWSE DB</button>
+  		<div class="db-loaded-name" id="loadedDb-comm-telem">NO DATABASE LOADED</div>
+	</div>
+        <div class="telem-box" id="telem-comm-telem"><div class="telem-placeholder">Awaiting telemetry data...</div></div>
+      </div>
+
+      <!-- SOFTWARE TELEMETRY -->
+      <div class="tab-panel" id="tab-software-telem">
+        <h2 class="panel-title">Software Telemetry</h2>
+        <div class="db-toolbar">
+  		<button class="db-btn" onclick="loadLatestDBForTab('software-telem')">LOAD LATEST DB</button>
+  		<button class="db-btn" onclick="openServerFilePicker('TM','software-telem','software-telem')">BROWSE DB</button>
+  		<div class="db-loaded-name" id="loadedDb-software-telem">NO DATABASE LOADED</div>
+	</div>
+        <div class="telem-box" id="telem-software-telem"><div class="telem-placeholder">Awaiting telemetry data...</div></div>
+      </div>
+
+      <!-- SAFE MODE TELEMETRY -->
+      <div class="tab-panel" id="tab-safemode-telem">
+        <h2 class="panel-title">Safe Mode Telemetry</h2>
+        <div class="db-toolbar">
+  		<button class="db-btn" onclick="loadLatestDBForTab('safemode-telem')">LOAD LATEST DB</button>
+  		<button class="db-btn" onclick="openServerFilePicker('TM','safemode-telem','safemode-telem')">BROWSE DB</button>
+  		<div class="db-loaded-name" id="loadedDb-safemode-telem">NO DATABASE LOADED</div>
+	</div>
+        <div class="telem-box" id="telem-safemode-telem"><div class="telem-placeholder">Awaiting telemetry data...</div></div>
+      </div>
+
+      <!-- SYSTEM LOGS -->
+<div class="tab-panel" id="tab-system-logs">
+  <h2 class="panel-title">System Logs</h2>
+  <div class="db-toolbar">
+  	<button class="db-btn" onclick="loadLatestDB()">LOAD LATEST DB</button>
+  	<button class="db-btn" onclick="openServerFilePicker('SYSLOG','','')">BROWSE DB</button>
+ 	<div class="db-loaded-name" id="loadedDbName">NO DATABASE LOADED</div>
+</div>
+  
+          <div class="telem-box" id="logsDisplay"><div class="telem-placeholder">Click Refresh to load logs...</div></div>
+      </div>
+
+    </main>
+  </div>
+  <script src="/sql-wasm.js"></script>
+  <script src="app-1_1.js"></script>
+
+  <div class="ribbon-bottom">
+    <span class="ribbon-item">DEVELOPER NAME: <span class="ribbon-value">SUBIKSHA</span></span>
+    <span class="ribbon-divider">|</span>
+    <span class="ribbon-item">VERSION: <span class="ribbon-value">v1.1</span></span>
+  </div>
+<script>
+  document.getElementById('serverIpHint').textContent = window.location.origin;
+</script>
+</body>
+</html>
